@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   FiMapPin,
   FiCheckCircle,
@@ -71,9 +72,19 @@ export default function Home() {
       {/* ── NAV ── */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-[#F1DBC3]/60">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <span className="text-xl font-bold tracking-tight">
-            <span style={{ color: "#E29D4F" }}>Deliv</span>room
-          </span>
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+              <Image
+                src="/brand/logo.png"
+                alt="Delivroom"
+                width={40}
+                height={40}
+              />
+            </div>
+            <span className="text-lg font-bold tracking-tight hidden sm:inline">
+              <span style={{ color: "#E29D4F" }}>Deliv</span>room
+            </span>
+          </div>
           <a
             href={PLAY_STORE_URL}
             target="_blank"
@@ -166,53 +177,21 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right — phone mockup */}
+            {/* Right — hero illustration */}
             <div className="relative flex justify-center items-center">
               <div
                 className="absolute w-72 h-72 rounded-full opacity-20"
                 style={{ background: "radial-gradient(circle, #E29D4F, transparent 70%)" }}
               />
               <div className="relative animate-float">
-                <div
-                  className="w-56 h-[480px] rounded-[40px] shadow-2xl flex flex-col overflow-hidden border-4 border-white"
-                  style={{ background: "linear-gradient(160deg, #FEF7F0, #FBE4CC)" }}
-                >
-                  {/* Phone top bar */}
-                  <div className="flex items-center justify-between px-5 py-3" style={{ backgroundColor: "#E29D4F" }}>
-                    <span className="text-white font-bold text-sm">Delivroom</span>
-                    <div className="flex gap-1">
-                      <div className="w-1.5 h-1.5 rounded-full bg-white/70" />
-                      <div className="w-1.5 h-1.5 rounded-full bg-white/70" />
-                      <div className="w-1.5 h-1.5 rounded-full bg-white/70" />
-                    </div>
-                  </div>
-                  {/* Mock content */}
-                  <div className="flex flex-col gap-3 p-4 flex-1">
-                    <div className="rounded-xl p-3 bg-white shadow-sm">
-                      <div className="text-[10px] text-[#757575]">Livraison en cours</div>
-                      <div className="text-sm font-semibold text-[#171717] mt-0.5">Colis #DR-2481</div>
-                      <div className="mt-2 h-1.5 rounded-full bg-[#F1DBC3]">
-                        <div className="h-full w-2/3 rounded-full" style={{ backgroundColor: "#E29D4F" }} />
-                      </div>
-                      <div className="text-[10px] text-[#9E9E9E] mt-1">En route — 12 min restants</div>
-                    </div>
-                    {[1, 2].map((n) => (
-                      <div key={n} className="rounded-xl p-3 bg-white shadow-sm flex gap-3 items-center">
-                        <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: "#FBE4CC" }}>
-                          <FiCheckCircle size={16} color="#E29D4F" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-semibold text-[#171717]">Offre disponible</div>
-                          <div className="text-[10px] text-[#9E9E9E]">Transporteur à 2.3 km</div>
-                        </div>
-                        <div className="ml-auto text-xs font-bold" style={{ color: "#E29D4F" }}>3 500 F</div>
-                      </div>
-                    ))}
-                    <div className="rounded-xl p-3 mt-auto" style={{ backgroundColor: "#E29D4F" }}>
-                      <div className="text-white text-xs font-semibold text-center">+ Nouvelle livraison</div>
-                    </div>
-                  </div>
-                </div>
+                <Image
+                  src="/brand/hero.png"
+                  alt="Delivroom logistics and delivery platform"
+                  width={420}
+                  height={350}
+                  priority
+                  className="drop-shadow-lg"
+                />
               </div>
             </div>
           </div>
@@ -261,40 +240,48 @@ export default function Home() {
         {/* ── HOW IT WORKS ── */}
         <section className="py-24" style={{ backgroundColor: "#FEF7F0" }}>
           <div className="max-w-6xl mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#171717]">
-                Comment ça marche ?
-              </h2>
-              <p className="mt-4 text-[#757575] text-lg max-w-xl mx-auto">
-                Trois étapes simples pour envoyer ou recevoir un colis.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              {steps.map((s, i) => (
-                <div key={s.step} className="relative flex flex-col gap-4">
-                  {/* Connector line */}
-                  {i < steps.length - 1 && (
-                    <div
-                      className="hidden md:block absolute top-8 left-[calc(50%+2rem)] right-0 h-0.5 -translate-y-1/2"
-                      style={{ background: "linear-gradient(90deg, #E29D4F, #FBE4CC)" }}
-                    />
-                  )}
-                  <div className="flex flex-col items-center text-center gap-4">
-                    <div
-                      className="w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md"
-                      style={{ backgroundColor: "#E29D4F" }}
-                    >
-                      {s.step}
-                    </div>
-                    <h3 className="font-semibold text-lg text-[#171717]">
-                      {s.title}
-                    </h3>
-                    <p className="text-sm text-[#757575] leading-relaxed max-w-xs">
-                      {s.description}
-                    </p>
-                  </div>
+            <div className="grid lg:grid-cols-2 gap-12 items-start mb-12">
+              {/* Illustration */}
+              <div className="flex justify-center">
+                <Image
+                  src="/brand/boxes.png"
+                  alt="Packages and boxes ready for delivery"
+                  width={380}
+                  height={320}
+                  className="drop-shadow-lg"
+                />
+              </div>
+              {/* Text & Steps */}
+              <div className="flex flex-col gap-8">
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#171717] mb-4">
+                    Comment ça marche ?
+                  </h2>
+                  <p className="text-[#757575] text-lg leading-relaxed">
+                    Trois étapes simples pour envoyer ou recevoir un colis.
+                  </p>
                 </div>
-              ))}
+                <div className="grid grid-cols-1 gap-6">
+                  {steps.map((s, i) => (
+                    <div key={s.step} className="relative flex gap-4">
+                      <div
+                        className="w-12 h-12 rounded-full flex items-center justify-center text-white text-lg font-bold shadow-md flex-shrink-0"
+                        style={{ backgroundColor: "#E29D4F" }}
+                      >
+                        {s.step}
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <h3 className="font-semibold text-[#171717]">
+                          {s.title}
+                        </h3>
+                        <p className="text-sm text-[#757575] leading-relaxed">
+                          {s.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -302,11 +289,13 @@ export default function Home() {
         {/* ── DOWNLOAD CTA ── */}
         <section className="py-24 bg-white">
           <div className="max-w-3xl mx-auto px-6 text-center flex flex-col items-center gap-8">
-            <div
-              className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
-              style={{ backgroundColor: "#E29D4F" }}
-            >
-              <MdCalendarToday size={32} color="white" />
+            <div className="w-20 h-20 rounded-3xl overflow-hidden shadow-lg">
+              <Image
+                src="/brand/logo.png"
+                alt="Delivroom app icon"
+                width={80}
+                height={80}
+              />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#171717]">
               Prêt à simplifier vos livraisons ?
@@ -352,9 +341,19 @@ export default function Home() {
         style={{ borderColor: "#F1DBC3", backgroundColor: "#FAFAFA" }}
       >
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <span className="text-lg font-bold">
-            <span style={{ color: "#E29D4F" }}>Deliv</span>room
-          </span>
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+              <Image
+                src="/brand/logo.png"
+                alt="Delivroom"
+                width={40}
+                height={40}
+              />
+            </div>
+            <span className="text-lg font-bold">
+              <span style={{ color: "#E29D4F" }}>Deliv</span>room
+            </span>
+          </div>
           <p className="text-sm text-[#9E9E9E]">
             © {new Date().getFullYear()} Delivroom. Tous droits réservés.
           </p>
