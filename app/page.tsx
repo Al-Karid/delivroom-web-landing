@@ -1,55 +1,43 @@
+"use client";
+
+import {
+  FiMapPin,
+  FiCheckCircle,
+  FiTag,
+  FiMessageCircle,
+  FiDownload,
+  FiArrowRight,
+} from "react-icons/fi";
+import {
+  SiGoogleplay,
+  SiApple,
+} from "react-icons/si";
+import { MdCalendarToday } from "react-icons/md";
+
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.revalys.delivroom&hl=en";
 
 const features = [
   {
-    icon: (
-      <svg width="28" height="28" fill="none" viewBox="0 0 24 24">
-        <path
-          d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"
-          fill="#E29D4F"
-        />
-      </svg>
-    ),
+    icon: <FiMapPin className="w-7 h-7 text-[#E29D4F]" />,
     title: "Suivi en temps réel",
     description:
       "Suivez votre livraison à chaque étape, du départ jusqu'à la destination finale.",
   },
   {
-    icon: (
-      <svg width="28" height="28" fill="none" viewBox="0 0 24 24">
-        <path
-          d="M17 8C8 10 5.9 16.17 3.82 19.54L5.71 21l1-1.5A4.68 4.68 0 0 0 8 20c4 0 4-2 8-2s4 2 8 2v-2c-4 0-4-2-8-2a12.81 12.81 0 0 0-3.06.38C9.2 13.48 11.2 10.88 17 10V8z"
-          fill="#E29D4F"
-        />
-      </svg>
-    ),
+    icon: <FiCheckCircle className="w-7 h-7 text-[#E29D4F]" />,
     title: "Transporteurs vérifiés",
     description:
       "Tous nos transporteurs sont vérifiés et évalués pour garantir la sécurité de vos colis.",
   },
   {
-    icon: (
-      <svg width="28" height="28" fill="none" viewBox="0 0 24 24">
-        <path
-          d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"
-          fill="#E29D4F"
-        />
-      </svg>
-    ),
+    icon: <FiTag className="w-7 h-7 text-[#E29D4F]" />,
     title: "Tarifs transparents",
     description:
       "Obtenez un prix clair et juste avant de confirmer votre livraison. Aucun frais caché.",
   },
   {
-    icon: (
-      <svg width="28" height="28" fill="none" viewBox="0 0 24 24">
-        <path
-          d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"
-          fill="#E29D4F"
-        />
-      </svg>
-    ),
+    icon: <FiMessageCircle className="w-7 h-7 text-[#E29D4F]" />,
     title: "Support réactif",
     description:
       "Notre équipe est disponible pour vous aider à chaque moment de votre livraison.",
@@ -136,9 +124,7 @@ export default function Home() {
                   className="inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl text-white font-medium transition-transform hover:scale-105 active:scale-95 shadow-md"
                   style={{ backgroundColor: "#171717" }}
                 >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
-                    <path d="M3.18 23.76c.37.21.8.22 1.17.04l11.53-6.62L12.93 14l-9.75 9.76zm16.48-9.5L17.3 13l-4.37 4.18 4.37 4.18 2.38-1.37c.67-.38.67-1.35 0-1.73zM3 .28C2.69.46 2.5.79 2.5 1.17V22.83c0 .38.19.71.5.89l10.5-10.5L3 .28zm13.66 7.84L5.15.5C4.78.32 4.35.33 3.98.54L13.53 10.1l3.13-2.98z" />
-                  </svg>
+                  <SiGoogleplay size={22} />
                   <div className="flex flex-col leading-tight text-left">
                     <span className="text-[10px] opacity-80">Disponible sur</span>
                     <span className="text-sm font-semibold">Google Play</span>
@@ -151,9 +137,7 @@ export default function Home() {
                   style={{ borderColor: "#E0E0E0", color: "#9E9E9E" }}
                   title="Bientôt disponible"
                 >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#9E9E9E">
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                  </svg>
+                  <SiApple size={22} />
                   <div className="flex flex-col leading-tight text-left">
                     <span className="text-[10px]">Bientôt sur</span>
                     <span className="text-sm font-semibold">App Store</span>
@@ -215,9 +199,7 @@ export default function Home() {
                     {[1, 2].map((n) => (
                       <div key={n} className="rounded-xl p-3 bg-white shadow-sm flex gap-3 items-center">
                         <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: "#FBE4CC" }}>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="#E29D4F">
-                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z" />
-                          </svg>
+                          <FiCheckCircle size={16} color="#E29D4F" />
                         </div>
                         <div>
                           <div className="text-xs font-semibold text-[#171717]">Offre disponible</div>
@@ -324,9 +306,7 @@ export default function Home() {
               className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
               style={{ backgroundColor: "#E29D4F" }}
             >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
-                <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
-              </svg>
+              <MdCalendarToday size={32} color="white" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#171717]">
               Prêt à simplifier vos livraisons ?
@@ -344,9 +324,7 @@ export default function Home() {
                 className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl text-white font-medium transition-transform hover:scale-105 active:scale-95 shadow-lg"
                 style={{ backgroundColor: "#171717" }}
               >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-                  <path d="M3.18 23.76c.37.21.8.22 1.17.04l11.53-6.62L12.93 14l-9.75 9.76zm16.48-9.5L17.3 13l-4.37 4.18 4.37 4.18 2.38-1.37c.67-.38.67-1.35 0-1.73zM3 .28C2.69.46 2.5.79 2.5 1.17V22.83c0 .38.19.71.5.89l10.5-10.5L3 .28zm13.66 7.84L5.15.5C4.78.32 4.35.33 3.98.54L13.53 10.1l3.13-2.98z" />
-                </svg>
+                <SiGoogleplay size={24} />
                 <div className="flex flex-col leading-tight text-left">
                   <span className="text-xs opacity-80">Disponible sur</span>
                   <span className="font-semibold">Google Play</span>
@@ -357,9 +335,7 @@ export default function Home() {
                 className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl font-medium border-2 cursor-not-allowed opacity-50"
                 style={{ borderColor: "#E0E0E0", color: "#9E9E9E" }}
               >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="#9E9E9E">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                </svg>
+                <SiApple size={24} />
                 <div className="flex flex-col leading-tight text-left">
                   <span className="text-xs">Bientôt sur</span>
                   <span className="font-semibold">App Store</span>
